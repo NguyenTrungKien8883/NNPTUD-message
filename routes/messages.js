@@ -16,7 +16,7 @@ router.get('/:userID', CheckLogin, async function (req, res, next) {
                 { from: targetUserId, to: currentUserId }
             ]
         })
-        .sort({ createdAt: 1 })                    // sắp xếp theo thời gian cũ -> mới
+        .sort({ createdAt: 1 })
         .populate('from', 'username fullName avatarUrl')
         .populate('to', 'username fullName avatarUrl');
 
@@ -46,7 +46,7 @@ router.post('/', CheckLogin, uploadImage.single('file'), async function (req, re
             if (!req.file) {
                 return res.status(400).send({ message: "Phải đính kèm file khi type = file" });
             }
-            messageText = req.file.filename;   // client sẽ dùng: /api/v1/upload/{filename}
+            messageText = req.file.filename;
         } 
         else {
             return res.status(400).send({ message: "type chỉ được là 'text' hoặc 'file'" });
@@ -124,7 +124,7 @@ router.get('/', CheckLogin, async function (req, res, next) {
                     }
                 }
             },
-            { $sort: { "lastMessage.createdAt": -1 } }   // sắp xếp theo tin nhắn mới nhất
+            { $sort: { "lastMessage.createdAt": -1 } } 
         ]);
 
         res.send(conversations);
